@@ -1,0 +1,391 @@
+/* --------- Fonts & base --------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg: #0f1220;
+  --card: #ffffff;
+  --text: #0b1020;
+  --muted: #6b7280;
+  --primary: #4f46e5;       /* indigo-600 */
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --accent: #22c55e;        /* green-500 */
+  --ring: rgba(79,70,229,0.25);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+  --radius: 16px;
+}
+
+html, body { height: 100%; }
+
+body{
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+}
+
+/* Light & Dark backgrounds */
+[data-theme="light"] body{
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #4f46e51a, transparent 50%),
+    radial-gradient(900px 500px at 110% 0%, #22c55e14, transparent 55%),
+    linear-gradient(180deg, #f8fafc, #edf2f7 60%, #eef2ff);
+}
+
+[data-theme="dark"] body{
+  color: #e5e7eb;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(79,70,229,0.15), transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, rgba(34,197,94,0.12), transparent 60%),
+    linear-gradient(180deg, #0b1020, #0b1224 60%, #0b1228);
+}
+
+/* --------- Header / Nav --------- */
+header{
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: saturate(1.2) blur(8px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+header h1{ letter-spacing: -0.02em; }
+
+nav button{
+  border-radius: 10px; padding: 8px 12px; font-weight: 500;
+  transition: transform .06s ease, background-color .2s ease, box-shadow .2s ease;
+}
+nav button:hover{ background: #eef2ff; }
+#navAdmin{ border: 1px solid #e5e7eb; }
+
+[data-theme="dark"] header{
+  background: rgba(10, 13, 26, 0.65);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+[data-theme="dark"] nav button:hover{ background: #11183a; }
+
+/* --------- Buttons (global) --------- */
+button{ border: none; cursor: pointer;
+  transition: transform .06s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
+button:active{ transform: translateY(1px); }
+.bg-indigo-600{ box-shadow: 0 6px 16px rgba(79,70,229,0.35); }
+.bg-indigo-600:hover{ background: var(--primary-700)!important; }
+.bg-green-600{ box-shadow: 0 6px 16px rgba(34,197,94,0.28); }
+
+/* focus ring */
+button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline: none; box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* --------- Inputs --------- */
+input, textarea{
+  border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  background: #fff;
+}
+input::placeholder, textarea::placeholder{ color: #9ca3af; }
+[data-theme="dark"] input, [data-theme="dark"] textarea{
+  background: #0b1020; color: #e5e7eb; border-color: #253052;
+}
+
+/* --------- Cards / Lists --------- */
+#sessionsList > div, #speakersGrid > div, #announcementsList > div, #adminView .p-4{
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid rgba(15,23,42,0.06);
+}
+#sessionsList > div{ transition:transform .12s ease, box-shadow .2s ease; }
+#sessionsList > div:hover{ box-shadow: 0 16px 40px rgba(2,6,23,.18); transform: translateY(-2px); }
+
+[data-theme="dark"] #sessionsList > div,
+[data-theme="dark"] #speakersGrid > div,
+[data-theme="dark"] #announcementsList > div,
+[data-theme="dark"] #adminView .p-4{
+  background: #0e1327; border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+}
+
+/* speaker images */
+#speakersGrid img{ border-radius: 14px; box-shadow: 0 10px 20px rgba(2,6,23,0.08); }
+
+/* small chips for meta */
+.text-xs.text-gray-500{
+  background: #f1f5f9; color: #475569 !important;
+  border-radius: 999px; padding: 2px 10px; display: inline-block;
+}
+[data-theme="dark"] .text-gray-600{ color: #a3a8b8 !important; }
+[data-theme="dark"] .text-gray-500{ color: #9aa0ae !important; }
+[data-theme="dark"] .text-xs.text-gray-500{ background:#11183a; color:#cbd5e1 !important; }
+
+/* panel (Q&A / Polls / Feedback) */
+.panel{ background: #f8fafc; border: 1px dashed #e5e7eb; border-radius: 14px; padding: 16px; }
+[data-theme="dark"] .panel{ background: #0b1020; border-color: #1f2a44; }
+
+/* --------- Announcements --------- */
+#announcementsList > div{ border-left: 4px solid var(--primary); }
+[data-theme="dark"] #announcementsList > div{ border-left-color: #6366f1; }
+
+/* --------- Auth & Session modals --------- */
+#authModal, #sessionModal{ backdrop-filter: blur(6px); }
+#authModal > div, #sessionModal > div{
+  border-radius: 18px !important; border: 1px solid rgba(15,23,42,0.08);
+  box-shadow: 0 25px 60px rgba(2,6,23,0.22);
+}
+[data-theme="dark"] #authModal > div, [data-theme="dark"] #sessionModal > div{
+  background: #0e1327; border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* --------- Admin grid spacing --------- */
+#adminView .grid > .p-4{ transition: box-shadow .2s ease, transform .08s ease; }
+#adminView .grid > .p-4:hover{ box-shadow: 0 14px 40px rgba(2,6,23,0.16); transform: translateY(-2px); }
+
+/* --------- Footer --------- */
+footer{ opacity: .8; }
+
+/* --------- Utilities tweaks for Tailwind content --------- */
+.mt-2 .px-2{ border: 1px solid #e5e7eb; }
+.bg-gray-100:hover{ background: #e5e7eb !important; }
+[data-theme="dark"] .bg-gray-100{ background: #101626 !important; color:#e5e7eb; border-color:#253052 !important; }
+[data-theme="dark"] .bg-gray-100:hover{ background:#0e1524 !important; }
+
+/* --------- Skeletons --------- */
+.skeleton{position:relative;overflow:hidden;background:#e5e7eb;border-radius:12px}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+
+/* --------- Responsive niceties --------- */
+@media (max-width: 640px){
+  #sessionsList img.w-full{ display: none; }
+}
+/* =========================
+   Admin view polish
+   ========================= */
+
+#adminView {
+  --admin-card-bg: #ffffff;
+  --admin-border: rgba(15,23,42,0.08);
+  --admin-shadow: 0 14px 36px rgba(2,6,23,0.10);
+}
+
+[data-theme="dark"] #adminView{
+  --admin-card-bg: #0f142b;
+  --admin-border: rgba(255,255,255,0.08);
+  --admin-shadow: 0 18px 44px rgba(0,0,0,0.55);
+}
+
+/* section title underline */
+#adminView > h2{
+  position: relative;
+  padding-bottom: 6px;
+}
+#adminView > h2::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent 60%);
+  border-radius: 99px;
+  opacity: .8;
+}
+
+/* cards */
+#adminView .p-4{
+  background: var(--admin-card-bg) !important;
+  border: 1px solid var(--admin-border) !important;
+  box-shadow: var(--admin-shadow) !important;
+  border-radius: 18px !important;
+  transition: transform .12s ease, box-shadow .25s ease, border-color .25s ease;
+  display: flex; flex-direction: column;
+}
+#adminView .p-4:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 20px 52px rgba(2,6,23,.18);
+}
+
+/* card headings */
+#adminView .p-4 > h3{
+  display:flex; align-items:center; gap:10px;
+  font-weight: 700; letter-spacing: -0.01em;
+}
+#adminView .p-4:nth-child(1) > h3::before{content:"🗓️";}
+#adminView .p-4:nth-child(2) > h3::before{content:"🎤";}
+#adminView .p-4:nth-child(3) > h3::before{content:"📣";}
+#adminView .p-4:nth-child(4) > h3::before{content:"📊";}
+#adminView .p-4:nth-child(5) > h3::before{content:"👤";}
+
+/* tidy spacing inside cards */
+#adminView .p-4 input,
+#adminView .p-4 textarea,
+#adminView .p-4 select{
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+#adminView .p-4 textarea{ min-height: 96px; resize: vertical; }
+
+[data-theme="dark"] #adminView .p-4 input,
+[data-theme="dark"] #adminView .p-4 textarea,
+[data-theme="dark"] #adminView .p-4 select{
+  background: #0b1020;
+  color: #e5e7eb;
+  border-color: #253052;
+}
+
+#adminView .p-4 input:focus,
+#adminView .p-4 textarea:focus,
+#adminView .p-4 select:focus{
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+  border-color: var(--primary-600);
+}
+
+/* inline groups (date/time rows already a grid) */
+#adminView .p-4 .grid.grid-cols-2 > *{
+  min-width: 0;
+}
+
+/* labels with checkboxes (like Allow multiple) */
+#adminView .p-4 label{
+  user-select: none;
+}
+#adminView .p-4 input[type="checkbox"]{
+  width: 16px; height: 16px; margin: 0 6px 0 0; padding: 0;
+  vertical-align: middle;
+}
+
+/* primary action buttons inside cards */
+#adminView .p-4 button{
+  align-self: flex-start;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(79,70,229,.25);
+}
+#adminView .p-4 button.bg-indigo-600:hover{
+  filter: brightness(0.95);
+}
+
+/* subtle helper text style */
+#adminView .p-4 .text-xs.text-gray-500{
+  background: transparent;
+  padding: 0;
+  color: #6b7280 !important;
+}
+[data-theme="dark"] #adminView .p-4 .text-xs.text-gray-500{
+  color: #9aa0ae !important;
+}
+
+/* make the admin grid breathe */
+#adminView .grid{
+  gap: 22px !important;
+}
+
+/* compact dashed separators for dense cards (optional) */
+#adminView .p-4 .section-sep{
+  height: 1px;
+  background: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(100,116,139,.35) 6px, rgba(100,116,139,.35) 12px);
+  margin: 10px 0 14px;
+  border-radius: 99px;
+}
+[data-theme="dark"] #adminView .p-4 .section-sep{
+  background: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(148,163,184,.35) 6px, rgba(148,163,184,.35) 12px);
+}
+
+/* make long forms not feel cramped on mobile */
+@media (max-width: 640px){
+  #adminView .p-4{
+    padding: 16px !important;
+  }
+  #adminView .p-4 button{
+    width: 100%;
+  }
+}
+
+/* emphasize destructive/secondary actions if you add them later */
+#adminView .btn-secondary{
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+[data-theme="dark"] #adminView .btn-secondary{
+  background: #101626;
+  color: #e5e7eb;
+  border-color: #253052;
+}
+/* =========================
+   Header polish / fixes
+   ========================= */
+
+/* 1) Remove the accidental "chip" style from the tagline in header */
+header .text-xs.text-gray-500{
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] header .text-xs.text-gray-500{
+  color: #9aa0ae !important;
+}
+
+/* 2) Tighter header layout + nicer nav buttons */
+header .max-w-6xl{ padding-top:10px; padding-bottom:10px; }
+
+header nav{
+  gap: 8px;
+}
+
+header nav button{
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 8px 12px;
+  line-height: 1;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #0f172a;
+  transition: background-color .2s ease, transform .06s ease;
+}
+[data-theme="dark"] header nav button{ color:#e5e7eb; }
+
+header nav button:hover{ background: #eef2ff; }
+[data-theme="dark"] header nav button:hover{ background: #11183a; }
+
+#navAdmin{ border: none !important; } /* remove the outlined look */
+
+/* 3) Theme + auth buttons aligned nicely */
+#toggleTheme{
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  padding: 0;
+}
+#btnLogin, #btnLogout{
+  height: 36px;
+  display: inline-flex; align-items: center;
+}
+
+@media (max-width: 768px){
+  header nav{ flex-wrap: wrap; }
+}
+/* Center FirebaseUI login widget */
+#firebaseui-auth-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  background: var(--color-bg, #fff);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  max-width: 400px;
+  width: 90%;
+}
+
+[data-theme="dark"] #firebaseui-auth-container {
+  background: #1f2937; /* dark mode background */
+  color: #f9fafb;
+}
+#authModal:not(.hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

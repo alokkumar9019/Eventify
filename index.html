@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Event Platform</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen">
+  <!-- Header / Nav -->
+  <header class="w-full">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Eventify</h1>
+      </div>
+
+      <nav class="flex gap-2 md:gap-3 items-center">
+        <button id="navSchedule" class="px-3 py-1 rounded hover:bg-gray-100">Schedule</button>
+        <button id="navAnnouncements" class="px-3 py-1 rounded hover:bg-gray-100">Announcements</button>
+        <button id="navSpeakers" class="px-3 py-1 rounded hover:bg-gray-100">Speakers</button>
+        <button id="navAdmin" class="px-3 py-1 rounded hover:bg-gray-100 hidden">Admin</button>
+        <button id="navTickets" class="px-3 py-1 rounded hover:bg-gray-100">My Tickets</button>
+        <button id="toggleTheme" class="px-3 py-1 rounded hover:bg-gray-100" title="Toggle dark mode">🌙</button>
+
+        <div class="flex items-center gap-2">
+          <span id="userDisplay" class="text-sm text-gray-600"></span>
+          <button id="btnLogin" class="px-3 py-1 rounded bg-indigo-600 text-white">Login</button>
+          <button id="btnLogout" class="px-3 py-1 rounded bg-gray-100 hidden">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-10">
+
+    <!-- Schedule -->
+    <section id="scheduleView">
+      <div class="flex items-center justify-between gap-3 mb-2">
+        <h2 class="text-2xl font-bold">Schedule</h2>
+        <div class="text-sm text-gray-600"><span>Bookmarks: </span><span id="bookmarksCount">0</span></div>
+      </div>
+
+      <!-- Schedule controls -->
+      <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-3 mb-4">
+        <input id="searchBox" class="border rounded p-2 flex-1" placeholder="Search sessions (title, speaker, track)…">
+        <select id="trackFilter" class="border rounded p-2">
+          <option value="">All tracks</option>
+          <option value="AI">AI</option>
+          <option value="Security">Security</option>
+          <option value="Cloud">Cloud</option>
+          <option value="Firebase">Firebase</option>
+        </select>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" id="onlyBookmarks"> Show only bookmarked
+        </label>
+      </div>
+
+      <!-- Optional skeletons while loading -->
+      <div id="sessionsSkeleton" class="space-y-4 hidden">
+        <div class="skeleton h-36"></div>
+        <div class="skeleton h-36"></div>
+        <div class="skeleton h-36"></div>
+      </div>
+
+      <div id="sessionsList" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- Announcements -->
+    <section id="announcementsView" class="hidden">
+      <h2 class="text-2xl font-bold mb-4">Announcements</h2>
+      <div id="announcementsList" class="space-y-3"></div>
+    </section>
+
+    <!-- Speakers -->
+    <section id="speakersView" class="hidden">
+      <h2 class="text-2xl font-bold mb-4">Speakers</h2>
+      <div id="speakersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Admin -->
+    <section id="adminView" class="hidden">
+      <h2 class="text-2xl font-bold mb-4">Admin</h2>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <!-- Create Event -->
+        <div class="p-4">
+          <h3 class="font-semibold mb-2">Create Event</h3>
+          <input id="evName" class="w-full mb-2" placeholder="Event name">
+          <textarea id="evDesc" class="w-full mb-2" placeholder="Description"></textarea>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <input id="evStart" type="datetime-local">
+            <input id="evEnd" type="datetime-local">
+          </div>
+          <button id="btnCreateEvent" class="px-3 py-1 rounded bg-indigo-600 text-white">Create</button>
+        </div>
+
+        <!-- Create Session -->
+        <div class="p-4">
+          <h3 class="font-semibold mb-2">Create Session</h3>
+          <input id="sessEventId" class="w-full mb-2" placeholder="Event ID (target)">
+          <input id="sessTitle" class="w-full mb-2" placeholder="Session title">
+          <textarea id="sessDesc" class="w-full mb-2" placeholder="Description"></textarea>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <input id="sessStart" type="datetime-local">
+            <input id="sessEnd" type="datetime-local">
+          </div>
+          <input id="sessSpeakerId" class="w-full mb-2" placeholder="Speaker ID (optional)">
+          <button id="btnCreateSession" class="px-3 py-1 rounded bg-indigo-600 text-white">Create</button>
+        </div>
+
+        <!-- Announcement -->
+        <div class="p-4">
+          <h3 class="font-semibold mb-2">Announcement</h3>
+          <textarea id="annMsg" class="w-full mb-2" placeholder="Message"></textarea>
+          <input id="annEventId" class="w-full mb-2" placeholder="Event ID (optional)">
+          <button id="btnCreateAnn" class="px-3 py-1 rounded bg-indigo-600 text-white">Send</button>
+        </div>
+
+        <!-- Poll -->
+        <div class="p-4">
+          <h3 class="font-semibold mb-2">Create Poll</h3>
+          <input id="pollEventId" class="w-full mb-2" placeholder="Event ID">
+          <input id="pollSessionId" class="w-full mb-2" placeholder="Session ID">
+          <input id="pollQ" class="w-full mb-2" placeholder="Question">
+          <input id="pollOptions" class="w-full mb-2" placeholder="Options (comma-separated)">
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox" id="pollMulti"> Allow multiple</label>
+          <button id="btnCreatePoll" class="px-3 py-1 rounded bg-indigo-600 text-white">Create</button>
+        </div>
+
+        <!-- Create Speaker (NEW) -->
+        <div class="p-4">
+          <h3 class="font-semibold mb-2">Create Speaker</h3>
+          <input id="spName" class="w-full mb-2" placeholder="Full name">
+          <input id="spTitle" class="w-full mb-2" placeholder="Title & Company (e.g., 'Head of Security, CloudSafe')">
+          <textarea id="spBio" class="w-full mb-2" placeholder="Short bio"></textarea>
+          <input id="spAvatar" class="w-full mb-2" placeholder="Avatar URL (https://...)">
+          <button id="btnCreateSpeaker" class="px-3 py-1 rounded bg-indigo-600 text-white">Create Speaker</button>
+          <p class="text-xs text-gray-500 mt-2">After creating, copy the shown <strong>Speaker ID</strong> and paste it into the session’s “Speaker ID” field.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Tickets -->
+    <section id="ticketsView" class="hidden">
+      <h2 class="text-2xl font-bold mb-4">My Tickets</h2>
+      <div id="ticketsList" class="space-y-3"></div>
+      <div id="ticketsEmpty" class="text-sm text-gray-500 hidden">No registrations yet.</div>
+    </section>
+
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl">
+      <h3 class="text-xl font-bold mb-3">Sign in</h3>
+      <input id="authEmail" class="w-full mb-2" placeholder="Email">
+      <input id="authPass" class="w-full mb-4" type="password" placeholder="Password">
+      <div class="flex gap-2">
+        <button id="doSignin" class="px-3 py-1 rounded bg-indigo-600 text-white">Sign in</button>
+        <button id="doSignup" class="px-3 py-1 rounded bg-gray-100">Create account</button>
+        <button id="closeAuth" class="ml-auto px-3 py-1 rounded">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Details Modal -->
+  <div id="sessionModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+    <div class="bg-white w-full max-w-2xl rounded-2xl p-0 shadow-xl overflow-hidden" role="dialog" aria-modal="true">
+      <div class="h-40 w-full bg-gray-100" id="sessionBanner"></div>
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <img id="sessionSpeakerAvatar" class="w-16 h-16 rounded-lg object-cover" alt="">
+        <div class="min-w-0">
+          <h3 id="sessionTitle" class="text-xl font-bold"></h3>
+          <div id="sessionMeta" class="text-sm text-gray-600 mt-1"></div>
+          <div id="sessionSpeaker" class="text-sm mt-1"></div>
+        </div>
+      </div>
+      <p id="sessionDesc" class="text-sm mt-3"></p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a id="addToCalendar" class="px-3 py-1 rounded bg-indigo-600 text-white" download>Add to Calendar (.ics)</a>
+        <button id="shareSession" class="px-3 py-1 rounded bg-gray-100">Share</button>
+        <button id="closeSession" class="ml-auto px-3 py-1 rounded">Close</button>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-lg bg-black/80 text-white text-sm shadow-lg hidden"></div>
+
+  <!-- App JS -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+{
+  "events": {
+    "event1": {
+      "name": "Tech Innovators Summit 2025",
+      "description": "A virtual gathering of tech leaders, innovators, and enthusiasts.",
+      "startAt": {
+        "_seconds": 1754936778,
+        "_nanoseconds": 0
+      },
+      "endAt": {
+        "_seconds": 1755023178,
+        "_nanoseconds": 0
+      },
+      "tickets": [
+        {
+          "type": "General",
+          "price": 0,
+          "limit": 500
+        },
+        {
+          "type": "VIP",
+          "price": 100,
+          "limit": 50
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1754846778,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions": {
+    "session1": {
+      "title": "Opening Keynote: The Future of AI",
+      "description": "A deep dive into AI trends for the next decade.",
+      "startsAt": {
+        "_seconds": 1754940378,
+        "_nanoseconds": 0
+      },
+      "endsAt": {
+        "_seconds": 1754943978,
+        "_nanoseconds": 0
+      },
+      "speakerId": "speaker1",
+      "createdAt": {
+        "_seconds": 1754846878,
+        "_nanoseconds": 0
+      }
+    },
+    "session2": {
+      "title": "Cloud Security Essentials",
+      "description": "How to secure your cloud workloads in 2025.",
+      "startsAt": {
+        "_seconds": 1754949378,
+        "_nanoseconds": 0
+      },
+      "endsAt": {
+        "_seconds": 1754952978,
+        "_nanoseconds": 0
+      },
+      "speakerId": "speaker2",
+      "createdAt": {
+        "_seconds": 1754846978,
+        "_nanoseconds": 0
+      }
+    },
+    "session3": {
+      "title": "Building with Firebase for Events",
+      "description": "Hands-on patterns for real-time apps with Firestore.",
+      "startsAt": {
+        "_seconds": 1754958378,
+        "_nanoseconds": 0
+      },
+      "endsAt": {
+        "_seconds": 1754961978,
+        "_nanoseconds": 0
+      },
+      "speakerId": "speaker3",
+      "createdAt": {
+        "_seconds": 1754847078,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions/session1/polls": {
+    "poll1": {
+      "question": "Which AI topic interests you most?",
+      "allowMultiple": false,
+      "options": [
+        {
+          "id": "o1",
+          "text": "GenAI",
+          "count": 3
+        },
+        {
+          "id": "o2",
+          "text": "AI Safety",
+          "count": 2
+        },
+        {
+          "id": "o3",
+          "text": "Edge AI",
+          "count": 1
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1754847178,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions/session2/polls": {
+    "poll1": {
+      "question": "Your biggest cloud security challenge?",
+      "allowMultiple": true,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Identity & Access",
+          "count": 0
+        },
+        {
+          "id": "o2",
+          "text": "Network Segmentation",
+          "count": 0
+        },
+        {
+          "id": "o3",
+          "text": "Compliance",
+          "count": 0
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1754847278,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions/session3/polls": {
+    "poll1": {
+      "question": "What do you want next from the demo?",
+      "allowMultiple": false,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Auth",
+          "count": 0
+        },
+        {
+          "id": "o2",
+          "text": "Realtime Updates",
+          "count": 0
+        },
+        {
+          "id": "o3",
+          "text": "Security Rules",
+          "count": 0
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1754847378,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions/session1/questions": {
+    "q1": {
+      "text": "How will AI impact jobs in 5 years?",
+      "userId": "demoUser1",
+      "createdAt": {
+        "_seconds": 1754847878,
+        "_nanoseconds": 0
+      },
+      "upvotes": 5
+    },
+    "q2": {
+      "text": "Any resources to learn AI safety?",
+      "userId": "demoUser2",
+      "createdAt": {
+        "_seconds": 1754847978,
+        "_nanoseconds": 0
+      },
+      "upvotes": 2
+    }
+  },
+  "events/event1/sessions/session2/questions": {
+    "q1": {
+      "text": "Which CSP has better default security?",
+      "userId": "demoUser3",
+      "createdAt": {
+        "_seconds": 1754848078,
+        "_nanoseconds": 0
+      },
+      "upvotes": 1
+    }
+  },
+  "events/event1/sessions/session1/feedback": {
+    "fb1": {
+      "rating": 5,
+      "comment": "Inspiring keynote!",
+      "userId": "demoUser1",
+      "createdAt": {
+        "_seconds": 1754848378,
+        "_nanoseconds": 0
+      }
+    },
+    "fb2": {
+      "rating": 4,
+      "comment": "Great overview.",
+      "userId": "demoUser2",
+      "createdAt": {
+        "_seconds": 1754848428,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions/session2/feedback": {
+    "fb1": {
+      "rating": 5,
+      "comment": "Very practical tips.",
+      "userId": "demoUser4",
+      "createdAt": {
+        "_seconds": 1754848578,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "speakers": {
+    "speaker1": {
+      "name": "Dr. Alice Johnson",
+      "title": "Chief AI Officer, FutureTech",
+      "bio": "Alice is a pioneer in AI ethics and safety.",
+      "avatarUrl": "https://placehold.co/300x300?text=Alice+Johnson"
+    },
+    "speaker2": {
+      "name": "Mark Smith",
+      "title": "Head of Security, CloudSafe",
+      "bio": "Mark has 15 years of experience in cybersecurity.",
+      "avatarUrl": "https://placehold.co/300x300?text=Mark+Smith"
+    },
+    "speaker3": {
+      "name": "Olivia Chen",
+      "title": "Developer Advocate, Firebase",
+      "bio": "Olivia builds real-time experiences with Firebase.",
+      "avatarUrl": "https://placehold.co/300x300?text=Olivia+Chen"
+    }
+  },
+  "announcements": {
+    "ann1": {
+      "message": "Welcome to the Tech Innovators Summit 2025! \ud83c\udf89",
+      "createdAt": {
+        "_seconds": 1754848878,
+        "_nanoseconds": 0
+      }
+    },
+    "ann2": {
+      "message": "Opening Keynote starts in 15 minutes.",
+      "createdAt": {
+        "_seconds": 1754849178,
+        "_nanoseconds": 0
+      }
+    },
+    "ann3": {
+      "message": "Join the Firebase session for a live demo at Track B.",
+      "createdAt": {
+        "_seconds": 1754849478,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "registrations": {
+    "reg_demo_1": {
+      "eventId": "event1",
+      "userId": "demoUser1",
+      "ticketType": "General",
+      "status": "confirmed",
+      "createdAt": {
+        "_seconds": 1754848678,
+        "_nanoseconds": 0
+      }
+    },
+    "reg_demo_2": {
+      "eventId": "event1",
+      "userId": "demoUser2",
+      "ticketType": "VIP",
+      "status": "confirmed",
+      "createdAt": {
+        "_seconds": 1754848778,
+        "_nanoseconds": 0
+      }
+    },
+    "reg_demo_3": {
+      "eventId": "event1",
+      "userId": "demoUser3",
+      "ticketType": "General",
+      "status": "confirmed",
+      "createdAt": {
+        "_seconds": 1754848878,
+        "_nanoseconds": 0
+      }
+    }
+  }
+}

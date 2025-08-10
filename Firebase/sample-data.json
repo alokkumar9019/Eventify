@@ -1,0 +1,98 @@
+{
+  "events": {
+    "event1": {
+      "name": "Tech Innovators Summit 2025",
+      "description": "A virtual gathering of tech leaders, innovators, and enthusiasts.",
+      "startAt": {
+        "_seconds": 1736468400,
+        "_nanoseconds": 0
+      },
+      "endAt": {
+        "_seconds": 1736554800,
+        "_nanoseconds": 0
+      },
+      "tickets": [
+        {
+          "type": "General",
+          "price": 0,
+          "limit": 500
+        },
+        {
+          "type": "VIP",
+          "price": 100,
+          "limit": 50
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1736300000,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "events/event1/sessions": {
+    "session1": {
+      "title": "Opening Keynote: The Future of AI",
+      "description": "A deep dive into AI trends for the next decade.",
+      "startsAt": {
+        "_seconds": 1736472000,
+        "_nanoseconds": 0
+      },
+      "endsAt": {
+        "_seconds": 1736475600,
+        "_nanoseconds": 0
+      },
+      "speakerId": "speaker1",
+      "createdAt": {
+        "_seconds": 1736300100,
+        "_nanoseconds": 0
+      }
+    },
+    "session2": {
+      "title": "Cloud Security Essentials",
+      "description": "How to secure your cloud workloads in 2025.",
+      "startsAt": {
+        "_seconds": 1736482800,
+        "_nanoseconds": 0
+      },
+      "endsAt": {
+        "_seconds": 1736486400,
+        "_nanoseconds": 0
+      },
+      "speakerId": "speaker2",
+      "createdAt": {
+        "_seconds": 1736300200,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "speakers": {
+    "speaker1": {
+      "name": "Dr. Alice Johnson",
+      "title": "Chief AI Officer, FutureTech",
+      "bio": "Alice is a pioneer in AI ethics and safety.",
+      "avatarUrl": "https://placehold.co/300x300?text=Alice+Johnson"
+    },
+    "speaker2": {
+      "name": "Mark Smith",
+      "title": "Head of Security, CloudSafe",
+      "bio": "Mark has 15 years of experience in cybersecurity.",
+      "avatarUrl": "https://placehold.co/300x300?text=Mark+Smith"
+    }
+  },
+  "announcements": {
+    "ann1": {
+      "message": "Welcome to the Tech Innovators Summit 2025! \ud83c\udf89",
+      "createdAt": {
+        "_seconds": 1736460000,
+        "_nanoseconds": 0
+      }
+    },
+    "ann2": {
+      "message": "Don\u2019t miss the Opening Keynote starting soon!",
+      "createdAt": {
+        "_seconds": 1736471400,
+        "_nanoseconds": 0
+      }
+    }
+  }
+}

@@ -1,42 +1,73 @@
 # 🎟 Eventify – Virtual Event Management Platform
 
-Eventify is a web application built with **HTML, CSS, JavaScript**, and **Firebase** for hosting and managing virtual events.  
-It includes features for **schedules, speakers, announcements, ticket management, admin event creation, bookmarking, filtering, and dark mode**.
+Eventify is a modern web application built for hosting and managing virtual events. The platform allows users to explore sessions, bookmark events, manage tickets, and stay updated with announcements through a clean and interactive interface.
+
+---
+
+## 📖 About
+
+Eventify is designed to simplify virtual event management by providing features like event schedules, speaker details, bookmarking, ticket tracking, announcements, and admin event management.
+
+The project focuses on responsive UI development, Firebase integration, authentication, and real-time event data handling using HTML, CSS, JavaScript, and Firebase.
 
 ---
 
 ## 🚀 Features
 
-- 📅 **Schedule Management** – List, search, and filter sessions by title or bookmark status.
-- 🎙 **Speaker Profiles** – View session speakers with images and bios.
-- 📢 **Announcements** – Display event-related updates.
-- 🖤 **Dark Mode** – Toggle between light and dark themes.
-- 🔍 **Search & Filters** – Quickly find sessions.
-- 📌 **Bookmarks** – Save your favorite sessions and filter them.
-- 🗓 **Add to Calendar** – One-click calendar integration for sessions.
-- 📤 **Share Sessions** – Copy link or use the Web Share API.
-- 🎟 **My Tickets Page** – See your registered events with status.
-- 🔐 **Authentication** – Firebase Email/Password login & sign-up.
-- 🛠 **Admin Panel** – Add, edit, and manage events.
-- ☁ **Firebase Backend** – Store event data in Firestore and host images in Firebase Storage.
-
----
-
+- 📅 Schedule Management
+- 🔍 Search & Filter Sessions
+- 📌 Bookmark Favorite Events
+- 🎙 Speaker Profiles
+- 📢 Event Announcements
+- 🖤 Dark Mode Support
+- 🗓 Add Events to Calendar
+- 📤 Share Sessions
+- 🎟 Ticket Management
+- 🔐 User Authentication
+- 🛠 Admin Dashboard
+- ☁ Firebase Firestore Integration
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: Firebase Firestore & Authentication
-- **Hosting**: Firebase Hosting (optional)
+### Frontend
+- HTML
+- CSS
+- JavaScript
+
+### Backend & Services
+- Firebase Firestore
+- Firebase Authentication
+- Firebase Storage
+
+---
+
+## 🌐 Live Demo
+
+🔗 https://eventify-iota-three.vercel.app/
 
 ---
 
 ## ⚙️ Setup Instructions
 
-Replace the placeholder in app.js with your own Firebase configuration:
+### Clone the Repository
 
+```bash
+git clone https://github.com/your-username/eventify.git
+```
+
+### Navigate to Project Directory
+
+```bash
+cd eventify
+```
+
+### Configure Firebase
+
+Replace the Firebase configuration in `app.js` with your own Firebase credentials:
+
+```javascript
 export const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
@@ -45,3 +76,47 @@ export const firebaseConfig = {
   messagingSenderId: "YOUR_MSG_SENDER_ID",
   appId: "YOUR_APP_ID"
 };
+```
+
+### Run the Project
+
+Open the `index.html` file in your browser.
+
+---
+
+## 📂 Folder Structure
+
+```bash
+project/
+│── css/
+│── js/
+│── assets/
+│── firebase/
+│── pages/
+│── index.html
+```
+
+---
+
+## ✨ Future Improvements
+
+- 💳 Event Payment Integration
+- 📧 Email Notifications
+- 📊 Analytics Dashboard
+- 🎥 Live Streaming Support
+- 🌍 Multi-language Support
+
+---
+
+## 👨‍💻 Author
+
+**Alok Kumar Singh**
+
+- GitHub: https://github.com/alokkumar9019
+- LinkedIn: https://www.linkedin.com/in/singhalokkumar459
+
+---
+
+## ⭐ Show Your Support
+
+If you like this project, give it a ⭐ on GitHub!
